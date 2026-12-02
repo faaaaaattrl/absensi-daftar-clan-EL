@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Absensi Harian</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f1d1a;--mut:#6b675f;--bd:#e3e0d8;--ac:#1d6b4f;--ac2:#b4432f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--card:#1e1c19;--tx:#f1eee7;--mut:#9a958a;--bd:#33302a;--ac:#4cb58a;--ac2:#e47a64}}
+:root[data-theme="dark"]{--bg:#141311;--card:#1e1c19;--tx:#f1eee7;--mut:#9a958a;--bd:#33302a;--ac:#4cb58a;--ac2:#e47a64}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center}
+input{flex:1;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button{padding:9px 12px;border:0;border-radius:8px;font:inherit;cursor:pointer;background:var(--ac);color:#fff}
+button.out{background:var(--ac2)}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--bd)}
+button:disabled{opacity:.4;cursor:default}
+.member{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.member:last-child{border-bottom:0}
+.nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.st{font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:500}
+.empty{color:var(--mut);font-size:14px;margin:6px 0}
+h2{font-size:16px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Absensi Harian</h1>
+  <p class="sub" id="tgl"></p>
+
+  <div class="card">
+    <h2>Daftar nama</h2>
+    <div class="row">
+      <input id="baru" placeholder="Tambah nama anggota" maxlength="60">
+      <button id="tambah">Tambah</button>
+    </div>
+    <div id="anggota"></div>
+  </div>
+
+  <div class="card">
+    <h2>Catatan hari ini</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Nama</th><th>Masuk</th><th>Pulang</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table></div>
+    <p class="empty" id="kosong">Belum ada yang absen.</p>
+  </div>
+
+  <div class="row">
+    <button id="csv">Ekspor CSV</button>
+    <button class="ghost" id="reset">Hapus semua data</button>
+  </div>
+  <p class="sub" style="margin-top:12px">Data tersimpan di browser perangkat ini saja.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let names = [], recs = [];
+function load(){
+  try{ names = JSON.parse(localStorage.getItem("abs_names") || "[]"); recs = JSON.parse(localStorage.getItem("abs_recs") || "[]"); }catch(e){ names = []; recs = []; }
+}
+function save(){
+  try{ localStorage.setItem("abs_names", JSON.stringify(names)); localStorage.setItem("abs_recs", JSON.stringify(recs)); }catch(e){}
+}
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const jam = () => new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":");
+const rec = n => recs.find(r => r.tgl === today() && r.nama === n);
+
+function render(){
+  $("tgl").textContent = new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const box = $("anggota"); box.innerHTML = "";
+  if(!names.length){ const p = document.createElement("p"); p.className = "empty"; p.textContent = "Belum ada nama. Tambahkan di atas."; box.appendChild(p); }
+  names.forEach(n => {
+    const r = rec(n);
+    const row = document.createElement("div"); row.className = "member";
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = n;
+    const st = document.createElement("span"); st.className = "st";
+    st.textContent = !r ? "Belum hadir" : r.out ? "Sudah pulang" : "Hadir "+r.in;
+    const bi = document.createElement("button"); bi.textContent = "Masuk"; bi.disabled = !!r;
+    bi.onclick = () => { recs.push({tgl:today(),nama:n,in:jam(),out:""}); save(); render(); };
+    const bo = document.createElement("button"); bo.textContent = "Pulang"; bo.className = "out"; bo.disabled = !r || !!r.out;
+    bo.onclick = () => { r.out = jam(); save(); render(); };
+    const bd = document.createElement("button"); bd.textContent = "×"; bd.className = "ghost"; bd.title = "Hapus nama";
+    bd.onclick = () => { names = names.filter(x => x !== n); save(); render(); };
+    row.append(nm, st, bi, bo, bd); box.appendChild(row);
+  });
+  const lg = $("log"); lg.innerHTML = "";
+  const hari = recs.filter(r => r.tgl === today());
+  $("kosong").style.display = hari.length ? "none" : "block";
+  hari.forEach(r => {
+    const tr = document.createElement("tr");
+    [r.nama, r.in, r.out || "-"].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    lg.appendChild(tr);
+  });
+}
+$("tambah").onclick = () => {
+  const v = $("baru").value.trim();
+  if(v && !names.includes(v)){ names.push(v); save(); }
+  $("baru").value = ""; render();
+};
+$("baru").addEventListener("keydown", e => { if(e.key === "Enter") $("tambah").click(); });
+$("csv").onclick = () => {
+  const q = s => '"' + String(s).replace(/"/g,'""') + '"';
+  const lines = ["Tanggal,Nama,Masuk,Pulang"].concat(recs.map(r => [r.tgl,r.nama,r.in,r.out].map(q).join(",")));
+  const blob = new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "absensi.csv"; a.click();
+};
+$("reset").onclick = () => { if(confirm("Hapus semua nama dan catatan absensi?")){ names = []; recs = []; save(); render(); } };
+load(); render();
+</script>
+</body>
+</html>
