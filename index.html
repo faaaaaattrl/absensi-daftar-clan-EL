@@ -1,215 +1,288 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ABSENSI CLAN EL - ELBONIA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABSENSI CLAN EL – ELBONIA</title>
 <style>
-:root{--bg:#0b0a08;--card:#16130e;--bd:#3a3220;--gold:#d4af37;--gold2:#f3dc8a;--tx:#f1ece0;--mut:#9a9180;--red:#c0503a;--ok:#5fb58a;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -100px,#2a2210,var(--bg));color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd);background:#0b0a08cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
-.brand{display:flex;gap:10px;align-items:center}
-.brand b{display:block;color:var(--gold);letter-spacing:.08em;font-size:16px;line-height:1.1}
-.brand small{color:var(--mut);letter-spacing:.3em;font-size:11px}
-main{max-width:900px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
-h2,h3{margin:0 0 10px;color:var(--gold2);font-weight:600}
-h2{font-size:18px}h3{font-size:15px;margin-top:16px}
-input,select{width:100%;padding:10px;margin:0 0 10px;background:#0f0d09;color:var(--tx);border:1px solid var(--bd);border-radius:8px;font:inherit}
-button{padding:9px 14px;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(#e6c14f,#b8932a);color:#1a1405}
-button.out{background:#2a1a16;color:#f0a090;border:1px solid #5a2e24}
-button.ghost{background:transparent;color:var(--mut);border:1px solid var(--bd)}
-button:disabled,select:disabled{opacity:.35;cursor:default}
-nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
-nav button{background:transparent;color:var(--mut);border:1px solid var(--bd);white-space:nowrap}
-nav button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
-.row:last-child{border-bottom:0}
-.nm{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
-.nm small{display:block;color:var(--mut);font-size:12px}
-.st{color:var(--mut);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stats div{background:#0f0d09;border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}
-.stats b{display:block;font-size:26px;color:var(--gold)}
-.mut{color:var(--mut);font-size:14px}
-.tabs2{display:flex;gap:8px;margin-bottom:12px}
-.tabs2 button{flex:1}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2210;border:1px solid var(--gold);padding:10px 16px;border-radius:10px;display:none;max-width:90%;z-index:9}
-code{background:#0f0d09;padding:1px 5px;border-radius:4px;color:var(--gold2)}
-@media(min-width:700px){main{padding:24px}.card{padding:20px}}
+:root{--bg:#0a0a0a;--card:#141414;--line:#2e2610;--gold:#d4af37;--gold2:#f3d77a;--txt:#f2ead3;--mute:#9b9278;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at top,#1a1507,#0a0a0a 60%);color:var(--txt);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:14px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.25rem;color:var(--gold);letter-spacing:.06em;text-align:center;padding:14px 0 4px}
+.sub{text-align:center;color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.05rem;color:var(--gold2);margin-bottom:10px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:11px;background:#0d0d0d;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:1rem;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+button{font-family:inherit;font-size:.95rem;cursor:pointer;border-radius:8px;padding:11px 16px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font-weight:bold;margin-top:12px}
+button.ghost{background:transparent;color:var(--gold)}
+button.danger{background:transparent;color:#e66;border-color:var(--red);padding:6px 10px;margin:0}
+button.sm{padding:6px 10px;margin:0;font-size:.85rem}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:2px solid #fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.who b{color:var(--gold2)}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:1px 9px;font-size:.75rem;margin-left:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.tabs button{margin:0;background:transparent;color:var(--gold);white-space:nowrap}
+.tabs button.on{background:var(--gold);color:#111}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--gold)}
+.msg{padding:10px;border-radius:8px;margin-top:10px;font-size:.9rem;display:none}
+.msg.err{display:block;background:#2a1210;border:1px solid var(--red);color:#f3a99f}
+.msg.ok{display:block;background:#181405;border:1px solid var(--gold);color:var(--gold2)}
+.big{font-size:2rem;color:var(--gold2);text-align:center;margin:6px 0}
+.note{color:var(--mute);font-size:.8rem;margin-top:10px;line-height:1.4}
+.hide{display:none!important}
+.empty{color:var(--mute);padding:8px 0}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linejoin="round"><path d="M3 18h18l-1.5-9-4.5 4-3-6-3 6-4.5-4z"/><path d="M4 21h16"/></svg>
-    <div><b>ABSENSI CLAN EL</b><small>ELBONIA</small></div>
+<div class="wrap">
+<h1>ABSENSI CLAN EL – ELBONIA</h1>
+<p class="sub">Sistem absensi anggota clan</p>
+
+<!-- AUTH -->
+<div id="auth">
+ <div class="card" id="loginBox">
+  <h2>Masuk</h2>
+  <label for="lid">ID Anggota</label><input id="lid" autocomplete="username">
+  <label for="lpw">Kata sandi</label><input id="lpw" type="password" autocomplete="current-password">
+  <button id="btnLogin">Masuk</button>
+  <button class="ghost" id="toReg">Daftar anggota baru</button>
+  <div class="msg" id="lmsg"></div>
+ </div>
+ <div class="card hide" id="regBox">
+  <h2>Pendaftaran anggota</h2>
+  <label for="rn">Nama</label><input id="rn" maxlength="40">
+  <label for="rid">ID Anggota (huruf/angka, tanpa spasi)</label><input id="rid" maxlength="20" autocomplete="username">
+  <label for="rpw">Kata sandi (min. 6 karakter)</label><input id="rpw" type="password" autocomplete="new-password">
+  <button id="btnReg">Daftar</button>
+  <button class="ghost" id="toLogin">Kembali ke masuk</button>
+  <div class="msg" id="rmsg"></div>
+  <p class="note" id="firstNote"></p>
+ </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hide">
+ <div class="top">
+  <div class="who">Halo, <b id="uName"></b><span class="badge" id="uRole"></span></div>
+  <button class="ghost sm" id="btnLogout">Keluar</button>
+ </div>
+ <div class="tabs" id="tabs"></div>
+
+ <div id="tab-absen" class="card">
+  <h2>Absensi hari ini</h2>
+  <div class="big" id="clock"></div>
+  <p class="sub" id="todayStatus"></p>
+  <div class="row">
+   <button id="btnIn">Absen masuk</button>
+   <button id="btnOut" class="ghost">Absen pulang</button>
   </div>
-  <div id="who"></div>
-</header>
-<main>
-  <section id="setup" class="card" hidden>
-    <h2>Isi konfigurasi Firebase</h2>
-    <p class="mut">Buka file ini di Acode, cari <code>firebaseConfig</code> di bagian script, lalu ganti isinya dengan konfigurasi dari Firebase Console (Project settings &gt; Your apps &gt; Web app).</p>
-  </section>
+  <div class="msg" id="amsg"></div>
+ </div>
 
-  <section id="authView" class="card" hidden>
-    <div class="tabs2"><button id="tLogin">Masuk</button><button id="tReg" class="ghost">Daftar Anggota</button></div>
-    <input id="aid" placeholder="ID Anggota (contoh: EL-001)" autocomplete="username">
-    <input id="anama" placeholder="Nama anggota" hidden>
-    <input id="apw" type="password" placeholder="Kata sandi (min. 6 karakter)" autocomplete="current-password">
-    <button id="go" style="width:100%">Masuk</button>
-  </section>
+ <div id="tab-riwayat" class="card hide">
+  <h2>Riwayat absensi saya</h2>
+  <div class="tw"><table><thead><tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th></tr></thead><tbody id="myRows"></tbody></table></div>
+ </div>
 
-  <section id="app" hidden><nav id="tabs"></nav><div id="pane"></div></section>
-</main>
-<div id="toast"></div>
+ <div id="tab-anggota" class="hide">
+  <div class="card">
+   <h2>Tambah anggota</h2>
+   <label for="an">Nama</label><input id="an" maxlength="40">
+   <label for="aid">ID Anggota</label><input id="aid" maxlength="20">
+   <label for="apw">Kata sandi awal</label><input id="apw" type="password">
+   <button id="btnAdd">Tambah anggota</button>
+   <div class="msg" id="addmsg"></div>
+  </div>
+  <div class="card">
+   <h2>Daftar anggota</h2>
+   <div class="tw"><table><thead><tr><th>Nama</th><th>ID</th><th>Role</th><th>Aksi</th></tr></thead><tbody id="memRows"></tbody></table></div>
+   <div class="msg" id="memmsg"></div>
+  </div>
+ </div>
+
+ <div id="tab-tanggal" class="card hide">
+  <h2>Riwayat absensi berdasarkan tanggal</h2>
+  <label for="dpick">Pilih tanggal</label><input id="dpick" type="date">
+  <div class="tw" style="margin-top:10px"><table><thead><tr><th>Nama</th><th>Masuk</th><th>Pulang</th></tr></thead><tbody id="dateRows"></tbody></table></div>
+  <button id="btnCsv">Ekspor CSV (semua riwayat)</button>
+ </div>
+</div>
+
+<p class="note" style="text-align:center">Data tersimpan di browser perangkat ini (localStorage).</p>
+</div>
 
 <script>
-// ===== ISI DENGAN KONFIGURASI FIREBASE KAMU =====
-const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI.firebaseapp.com",
-  projectId: "ISI",
-  appId: "ISI"
-};
-// =================================================
+(function(){
+'use strict';
+var RANK={'Owner':4,'Co-owner':3,'Admin':2,'Member':1};
+var K_M='elbonia_members',K_A='elbonia_att',K_S='elbonia_session';
+var me=null;
 
-const $ = id => document.getElementById(id);
-const ADM = ["Owner","Co-owner","Admin"], ROLES = ["Owner","Co-owner","Admin","Member"];
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-const jam = () => new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":");
-const email = id => id.trim().toLowerCase().replace(/[^a-z0-9-]/g,"") + "@elbonia.clan";
-const show = v => ["setup","authView","app"].forEach(x => $(x).hidden = x !== v);
-function toast(t){ const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 3500); }
-
-if (firebaseConfig.apiKey.startsWith("ISI")) { show("setup"); } else start();
-
-function start(){
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth(), db = firebase.firestore();
-  let me = null, members = [], todayRecs = [], histRecs = [], myRecs = [], un = {}, tab = "absen", histDate = today(), regMode = false;
-  const isAdm = () => me && ADM.includes(me.role);
-
-  function watch(k, q, set){ un[k] && un[k](); un[k] = q.onSnapshot(s => { set(s.docs.map(d => ({id:d.id, ...d.data()}))); render(); }, e => toast(e.message)); }
-  const watchHist = () => watch("hist", db.collection("absensi").where("tgl","==",histDate), r => histRecs = r);
-
-  // ---- login / daftar ----
-  function mode(reg){
-    regMode = reg; $("anama").hidden = !reg; $("go").textContent = reg ? "Daftar" : "Masuk";
-    $("tReg").className = reg ? "" : "ghost"; $("tLogin").className = reg ? "ghost" : "";
-  }
-  $("tLogin").onclick = () => mode(false); $("tReg").onclick = () => mode(true);
-  $("go").onclick = async () => {
-    const id = $("aid").value.trim(), pw = $("apw").value, nama = $("anama").value.trim();
-    if (!id || pw.length < 6 || (regMode && !nama)) return toast("Lengkapi ID Anggota, nama, dan kata sandi (min. 6 karakter).");
-    try {
-      if (regMode) {
-        const c = await auth.createUserWithEmailAndPassword(email(id), pw);
-        await db.collection("members").doc(c.user.uid).set({idAnggota:id.toUpperCase(), nama, role:"Member", manual:false, createdAt:Date.now()});
-      } else await auth.signInWithEmailAndPassword(email(id), pw);
-    } catch(e){ toast(e.code === "auth/email-already-in-use" ? "ID Anggota sudah terdaftar." : e.code === "auth/invalid-credential" ? "ID atau kata sandi salah." : e.message); }
-  };
-
-  auth.onAuthStateChanged(u => {
-    Object.values(un).forEach(f => f && f()); un = {}; me = null; members = []; $("who").innerHTML = "";
-    if (!u) return show("authView");
-    un.me = db.collection("members").doc(u.uid).onSnapshot(s => {
-      if (!s.exists) return;
-      me = {id:s.id, ...s.data()}; show("app");
-      if (!un.members) {
-        watch("members", db.collection("members").orderBy("nama"), r => members = r);
-        watch("today", db.collection("absensi").where("tgl","==",today()), r => todayRecs = r);
-        watch("mine", db.collection("absensi").where("uid","==",u.uid), r => myRecs = r);
-      }
-      if (!isAdm() && tab !== "absen") tab = "absen";
-      render();
-    }, e => toast(e.message));
-  });
-
-  // ---- aksi absensi ----
-  async function mark(id, a){
-    const m = members.find(x => x.id === id) || me, ref = db.collection("absensi").doc(today()+"_"+id);
-    try {
-      if (a === "in") await ref.set({tgl:today(), uid:id, idAnggota:m.idAnggota, nama:m.nama, masuk:jam(), pulang:""});
-      else await ref.update({pulang:jam()});
-    } catch(e){ toast(e.message); }
-  }
-
-  // ---- tampilan ----
-  function dayView(recs, act){
-    const by = Object.fromEntries(recs.map(r => [r.uid, r]));
-    const extra = recs.filter(r => !members.find(m => m.id === r.uid)).map(r => ({id:r.uid, nama:r.nama, idAnggota:r.idAnggota}));
-    const all = members.concat(extra), sudah = all.filter(m => by[m.id]), belum = all.filter(m => !by[m.id]);
-    const row = m => { const r = by[m.id]; return `<div class="row"><div class="nm">${esc(m.nama)}<small>${esc(m.idAnggota)}</small></div><span class="st">${r ? esc(r.masuk)+" – "+esc(r.pulang || "…") : "Belum absen"}</span>${act ? `<button data-a="in" data-id="${m.id}" ${r?"disabled":""}>Masuk</button><button class="out" data-a="out" data-id="${m.id}" ${!r||r.pulang?"disabled":""}>Pulang</button>` : ""}</div>`; };
-    return `<div class="stats"><div><b>${sudah.length}</b>Sudah absen</div><div><b>${belum.length}</b>Belum absen</div><div><b>${all.length}</b>Total anggota</div></div>
-      <h3>Sudah absen</h3>${sudah.map(row).join("") || '<p class="mut">Belum ada.</p>'}
-      <h3>Belum absen</h3>${belum.map(row).join("") || '<p class="mut">Semua anggota sudah absen.</p>'}`;
-  }
-
-  function render(){
-    if (!me) return;
-    $("who").innerHTML = `<span class="st">${esc(me.nama)} · <span style="color:var(--gold)">${esc(me.role)}</span></span> <button class="ghost" id="out">Keluar</button>`;
-    $("out").onclick = () => auth.signOut();
-    const tabs = [["absen","Absensi Saya"]].concat(isAdm() ? [["hari","Hari Ini"],["riwayat","Riwayat"],["anggota","Anggota"]] : []);
-    $("tabs").innerHTML = tabs.map(t => `<button data-t="${t[0]}" class="${tab===t[0]?"on":""}">${t[1]}</button>`).join("");
-    const p = $("pane");
-    if (tab === "absen") {
-      const r = todayRecs.find(x => x.uid === me.id);
-      const hist = myRecs.slice().sort((a,b) => b.tgl.localeCompare(a.tgl)).slice(0,30);
-      p.innerHTML = `<div class="card"><h2>Halo, ${esc(me.nama)}</h2><p class="mut">ID Anggota: ${esc(me.idAnggota)} · ${new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p>
-        <p>${!r ? "Kamu belum absen hari ini." : r.pulang ? `Masuk ${esc(r.masuk)}, pulang ${esc(r.pulang)}. Terima kasih!` : `Masuk pukul ${esc(r.masuk)}.`}</p>
-        <div class="acts"><button data-a="in" data-id="${me.id}" ${r?"disabled":""}>Absen Masuk</button><button class="out" data-a="out" data-id="${me.id}" ${!r||r.pulang?"disabled":""}>Absen Pulang</button></div></div>
-        <div class="card"><h2>Riwayat saya</h2>${hist.map(h => `<div class="row"><div class="nm">${esc(h.tgl)}</div><span class="st">${esc(h.masuk)} – ${esc(h.pulang || "…")}</span></div>`).join("") || '<p class="mut">Belum ada riwayat.</p>'}</div>`;
-    } else if (tab === "hari") {
-      p.innerHTML = `<div class="card"><h2>Kehadiran hari ini</h2>${dayView(todayRecs, true)}</div>`;
-    } else if (tab === "riwayat") {
-      p.innerHTML = `<div class="card"><h2>Riwayat absensi harian</h2><input type="date" id="hd" value="${histDate}">${dayView(histRecs, false)}</div>`;
-    } else {
-      const canRole = m => me.role === "Owner" || (me.role === "Co-owner" && m.role !== "Owner");
-      p.innerHTML = `<div class="card"><h2>Tambah anggota</h2><input id="mid" placeholder="ID Anggota (contoh: EL-002)"><input id="mnm" placeholder="Nama anggota"><button id="madd">Tambah</button></div>
-        <div class="card"><h2>Daftar anggota (${members.length})</h2>${members.map(m => `<div class="row"><div class="nm">${esc(m.nama)}<small>${esc(m.idAnggota)}${m.manual ? " · dibuat admin" : ""}</small></div>
-          <select data-role="${m.id}" style="width:auto;margin:0" ${canRole(m) ? "" : "disabled"}>${ROLES.map(r => `<option ${r===m.role?"selected":""}>${r}</option>`).join("")}</select>
-          <button class="ghost" data-a="del" data-id="${m.id}" ${m.id===me.id || !canRole(m) ? "disabled" : ""}>Hapus</button></div>`).join("") || '<p class="mut">Belum ada anggota.</p>'}</div>
-        <div class="card acts"><button id="csv">Ekspor CSV</button>${me.role === "Owner" ? '<button class="out" id="reset">Hapus semua riwayat absensi</button>' : ""}</div>`;
-    }
-  }
-
-  // ---- event ----
-  $("tabs").onclick = e => { const t = e.target.dataset.t; if (!t) return; tab = t; if (t === "riwayat") watchHist(); render(); };
-  $("pane").onclick = async e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const a = b.dataset.a, id = b.dataset.id;
-    if (a === "in" || a === "out") return mark(id, a);
-    if (a === "del") { if (confirm("Hapus anggota ini dari daftar?")) db.collection("members").doc(id).delete().catch(x => toast(x.message)); return; }
-    if (b.id === "madd") {
-      const idA = $("mid").value.trim().toUpperCase(), nm = $("mnm").value.trim();
-      if (!idA || !nm) return toast("Isi ID Anggota dan nama.");
-      if (members.some(m => m.idAnggota === idA)) return toast("ID Anggota sudah ada.");
-      db.collection("members").add({idAnggota:idA, nama:nm, role:"Member", manual:true, createdAt:Date.now()}).catch(x => toast(x.message));
-    }
-    if (b.id === "csv") {
-      const s = await db.collection("absensi").get(), q = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
-      const rows = s.docs.map(d => d.data()).sort((a,c) => a.tgl.localeCompare(c.tgl) || a.nama.localeCompare(c.nama));
-      const csv = ["Tanggal,ID Anggota,Nama,Masuk,Pulang"].concat(rows.map(r => [r.tgl,r.idAnggota,r.nama,r.masuk,r.pulang].map(q).join(","))).join("\n");
-      const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8"})); a2.download = "absensi-clan-el.csv"; a2.click();
-    }
-    if (b.id === "reset" && confirm("Hapus SEMUA riwayat absensi? Tidak bisa dibatalkan.")) {
-      try { const s = await db.collection("absensi").get(); for (let i = 0; i < s.docs.length; i += 400) { const bt = db.batch(); s.docs.slice(i, i+400).forEach(d => bt.delete(d.ref)); await bt.commit(); } toast("Riwayat dihapus."); } catch(x){ toast(x.message); }
-    }
-  };
-  $("pane").onchange = e => {
-    if (e.target.dataset.role) db.collection("members").doc(e.target.dataset.role).update({role:e.target.value}).catch(x => toast(x.message));
-    if (e.target.id === "hd" && e.target.value) { histDate = e.target.value; watchHist(); }
-  };
-  mode(false);
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function hash(s){var h1=5381,h2=52711;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=(h1*33)^c;h2=(h2*33)^c;}return (h1>>>0).toString(36)+(h2>>>0).toString(36)+s.length;}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function nowT(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);}
+function show(id,t,type){var e=$(id);e.className='msg '+(type||'err');e.textContent=t;}
+function clr(id){$(id).className='msg';}
+function members(){return load(K_M,[]);}
+function atts(){return load(K_A,[]);}
+function isAdmin(){return me&&RANK[me.role]>=2;}
+function canAssign(role){
+  if(me.role==='Owner')return true;
+  if(me.role==='Co-owner')return role==='Admin'||role==='Member';
+  if(me.role==='Admin')return role==='Member';
+  return false;
 }
+function canManage(t){
+  if(!me||t.id===me.id)return false;
+  if(me.role==='Owner')return true;
+  return RANK[me.role]>RANK[t.role]&&isAdmin();
+}
+function validId(s){return /^[A-Za-z0-9_]{3,20}$/.test(s);}
+
+/* ---------- AUTH ---------- */
+function updateFirstNote(){
+  $('firstNote').textContent=members().length===0?'Belum ada anggota. Akun pertama yang mendaftar menjadi Owner. Pendaftar berikutnya selalu Member.':'Pendaftar baru otomatis menjadi Member.';
+}
+$('toReg').onclick=function(){$('loginBox').classList.add('hide');$('regBox').classList.remove('hide');updateFirstNote();};
+$('toLogin').onclick=function(){$('regBox').classList.add('hide');$('loginBox').classList.remove('hide');};
+
+$('btnReg').onclick=function(){
+  var n=$('rn').value.trim(),id=$('rid').value.trim(),pw=$('rpw').value;
+  if(!n||!validId(id))return show('rmsg','Isi nama dan ID 3-20 karakter (huruf, angka, garis bawah).');
+  if(pw.length<6)return show('rmsg','Kata sandi minimal 6 karakter.');
+  var list=members();
+  if(list.some(function(m){return m.id.toLowerCase()===id.toLowerCase();}))return show('rmsg','ID sudah dipakai. Pilih ID lain.');
+  var role=list.length===0?'Owner':'Member';
+  list.push({id:id,name:n,role:role,pw:hash(pw),created:today()});
+  if(!save(K_M,list))return show('rmsg','Gagal menyimpan. Penyimpanan browser penuh atau dinonaktifkan.');
+  $('rn').value=$('rid').value=$('rpw').value='';
+  show('rmsg','Pendaftaran berhasil sebagai '+role+'. Silakan masuk.','ok');
+  setTimeout(function(){$('toLogin').click();$('lid').value=id;},900);
+};
+
+$('btnLogin').onclick=function(){
+  var id=$('lid').value.trim().toLowerCase(),pw=$('lpw').value;
+  var m=members().filter(function(x){return x.id.toLowerCase()===id&&x.pw===hash(pw);})[0];
+  if(!m)return show('lmsg','ID atau kata sandi salah.');
+  try{sessionStorage.setItem(K_S,m.id);}catch(x){}
+  $('lpw').value='';clr('lmsg');start(m.id);
+};
+$('btnLogout').onclick=function(){try{sessionStorage.removeItem(K_S);}catch(x){}me=null;$('app').classList.add('hide');$('auth').classList.remove('hide');};
+
+/* ---------- APP ---------- */
+function start(id){
+  me=members().filter(function(m){return m.id===id;})[0];
+  if(!me){$('btnLogout').click();return;}
+  $('auth').classList.add('hide');$('app').classList.remove('hide');
+  $('uName').textContent=me.name;$('uRole').textContent=me.role;
+  var tabs=[['absen','Absen'],['riwayat','Riwayat saya']];
+  if(isAdmin()){tabs.push(['anggota','Anggota']);tabs.push(['tanggal','Per tanggal']);}
+  $('tabs').innerHTML=tabs.map(function(t){return '<button data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+  goTab('absen');
+}
+function goTab(name){
+  if((name==='anggota'||name==='tanggal')&&!isAdmin())name='absen';
+  ['absen','riwayat','anggota','tanggal'].forEach(function(t){$('tab-'+t).classList.toggle('hide',t!==name);});
+  Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name);});
+  if(name==='absen')renderToday();
+  if(name==='riwayat')renderMine();
+  if(name==='anggota')renderMembers();
+  if(name==='tanggal'){if(!$('dpick').value)$('dpick').value=today();renderDate();}
+}
+$('tabs').onclick=function(ev){var t=ev.target.getAttribute('data-tab');if(t)goTab(t);};
+
+function myToday(){return atts().filter(function(a){return a.uid===me.id&&a.date===today();})[0];}
+function renderToday(){
+  var a=myToday();
+  $('btnIn').disabled=!!a;
+  $('btnOut').disabled=!a||!!a.out;
+  $('todayStatus').textContent=!a?'Kamu belum absen masuk hari ini.':(a.out?'Masuk '+a.in+', pulang '+a.out+'.':'Masuk '+a.in+'. Belum absen pulang.');
+}
+$('btnIn').onclick=function(){
+  if(myToday())return show('amsg','Kamu sudah absen masuk hari ini.');
+  var l=atts();l.push({uid:me.id,name:me.name,date:today(),in:nowT(),out:''});
+  save(K_A,l);show('amsg','Absen masuk tercatat.','ok');renderToday();
+};
+$('btnOut').onclick=function(){
+  var l=atts(),a=l.filter(function(x){return x.uid===me.id&&x.date===today();})[0];
+  if(!a)return show('amsg','Absen masuk dulu sebelum pulang.');
+  if(a.out)return show('amsg','Kamu sudah absen pulang hari ini.');
+  a.out=nowT();save(K_A,l);show('amsg','Absen pulang tercatat.','ok');renderToday();
+};
+function renderMine(){
+  var r=atts().filter(function(a){return a.uid===me.id;}).sort(function(a,b){return a.date<b.date?1:-1;});
+  $('myRows').innerHTML=r.length?r.map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(a.in)+'</td><td>'+esc(a.out||'-')+'</td></tr>';}).join(''):'<tr><td colspan="3" class="empty">Belum ada riwayat absensi.</td></tr>';
+}
+
+/* ---------- ADMIN ---------- */
+function roleSelect(t){
+  var opts=['Owner','Co-owner','Admin','Member'].filter(function(r){return canAssign(r)||r===t.role;});
+  return '<select data-role="'+esc(t.id)+'">'+opts.map(function(r){return '<option'+(r===t.role?' selected':'')+(canAssign(r)||r===t.role?'':' disabled')+'>'+r+'</option>';}).join('')+'</select>';
+}
+function renderMembers(){
+  $('memRows').innerHTML=members().map(function(m){
+    var mg=canManage(m);
+    return '<tr><td>'+esc(m.name)+'</td><td>'+esc(m.id)+'</td><td>'+(mg?roleSelect(m):esc(m.role))+'</td><td>'+(mg?'<button class="danger" data-del="'+esc(m.id)+'">Hapus</button>':'-')+'</td></tr>';
+  }).join('');
+}
+$('btnAdd').onclick=function(){
+  if(!isAdmin())return;
+  var n=$('an').value.trim(),id=$('aid').value.trim(),pw=$('apw').value;
+  if(!n||!validId(id))return show('addmsg','Isi nama dan ID 3-20 karakter (huruf, angka, garis bawah).');
+  if(pw.length<6)return show('addmsg','Kata sandi minimal 6 karakter.');
+  var l=members();
+  if(l.some(function(m){return m.id.toLowerCase()===id.toLowerCase();}))return show('addmsg','ID sudah dipakai.');
+  l.push({id:id,name:n,role:'Member',pw:hash(pw),created:today()});
+  save(K_M,l);$('an').value=$('aid').value=$('apw').value='';
+  show('addmsg','Anggota ditambahkan sebagai Member.','ok');renderMembers();
+};
+$('memRows').onclick=function(ev){
+  var id=ev.target.getAttribute('data-del');if(!id)return;
+  var l=members(),t=l.filter(function(m){return m.id===id;})[0];
+  if(!t||!canManage(t))return show('memmsg','Kamu tidak berhak menghapus anggota ini.');
+  if(!confirm('Hapus '+t.name+' dan seluruh riwayat absensinya?'))return;
+  save(K_M,l.filter(function(m){return m.id!==id;}));
+  save(K_A,atts().filter(function(a){return a.uid!==id;}));
+  show('memmsg','Anggota dihapus.','ok');renderMembers();
+};
+$('memRows').onchange=function(ev){
+  var id=ev.target.getAttribute('data-role');if(!id)return;
+  var l=members(),t=l.filter(function(m){return m.id===id;})[0],nr=ev.target.value;
+  if(!t||!canManage(t)||!canAssign(nr)){show('memmsg','Kamu tidak berhak mengubah role ini.');return renderMembers();}
+  t.role=nr;save(K_M,l);show('memmsg','Role '+t.name+' diubah menjadi '+nr+'.','ok');renderMembers();
+};
+function renderDate(){
+  if(!isAdmin())return;
+  var d=$('dpick').value;
+  var r=atts().filter(function(a){return a.date===d;});
+  $('dateRows').innerHTML=r.length?r.map(function(a){return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.in)+'</td><td>'+esc(a.out||'-')+'</td></tr>';}).join(''):'<tr><td colspan="3" class="empty">Tidak ada absensi pada tanggal ini.</td></tr>';
+}
+$('dpick').onchange=renderDate;
+$('btnCsv').onclick=function(){
+  if(!isAdmin())return;
+  var rows=[['Tanggal','ID','Nama','Masuk','Pulang']].concat(atts().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(a){return [a.date,a.uid,a.name,a.in,a.out];}));
+  var csv=rows.map(function(r){return r.map(function(c){var s=String(c==null?'':c);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='absensi-elbonia-'+today()+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+};
+
+setInterval(function(){var c=$('clock');if(c)c.textContent=nowT();},1000);
+var s=null;try{s=sessionStorage.getItem(K_S);}catch(x){}
+if(s)start(s);
+})();
 </script>
 </body>
 </html>
