@@ -1,0 +1,93 @@
+
+name: Deploy Clan EL
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate Supabase runtime config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+
+          const url = (process.env.SUPABASE_URL || "").trim();
+          const key = (process.env.SUPABASE_ANON_KEY || "").trim();
+
+          if (!url || !key) {
+            throw new Error("SUPABASE_URL atau SUPABASE_ANON_KEY kosong/tidak terbaca.");
+          }
+
+          if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
+            throw new Error("SUPABASE_URL bukan URL project Supabase yang valid.");
+          }
+
+          if (url.includes("YOUR_") || key.includes("YOUR_")) {
+            throw new Error("Supabase config masih berisi placeholder.");
+          }
+
+          const config = {
+            supabaseUrl: url,
+            supabaseAnonKey: key
+          };
+
+          fs.writeFileSync(
+            "config.runtime.js",
+            "window.CLAN_EL_CONFIG = " + JSON.stringify(config) + ";\n"
+          );
+
+          const check = fs.readFileSync("config.runtime.js", "utf8");
+
+          if (
+            !check.includes("supabaseUrl") ||
+            !check.includes("supabaseAnonKey") ||
+            check.includes("YOUR_")
+          ) {
+            throw new Error("Validasi config.runtime.js gagal.");
+          }
+
+          console.log("Runtime config berhasil dibuat.");
+          NODE
+
+      - name: Verify deployment files
+        run: |
+          test -f index.html
+          test -f app.js
+          test -f config.runtime.js
+          grep -q 'config.runtime.js' index.html
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
